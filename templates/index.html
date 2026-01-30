@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lung Cancer Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+
+<div class="container">
+    <h1>Lung Cancer Prediction</h1>
+    <h2 class="author">AMAN AHMAD</h2>
+
+
+    <form method="post" action="/predict">
+
+        <div class="form-group">
+            <label>Gender (1 = Male, 0 = Female)</label>
+            <input type="number" name="GENDER" min="0" max="1" required>
+        </div>
+
+        <div class="form-group">
+            <label>Age</label>
+            <input type="number" name="AGE" required>
+        </div>
+
+        <div class="form-group">
+            <label>Smoking (1 = Yes, 0 = No)</label>
+            <input type="number" name="SMOKING" min="0" max="1" required>
+        </div>
+
+        <div class="form-group">
+            <label>ANXYELFIN</label>
+            <input type="number" name="ANXYELFIN" min="0" max="1" required>
+        </div>
+
+
+
+        <div class="form-group">
+            <label>Peer Pressure</label>
+            <input type="number" name="PEER_PRESSURE" min="0" max="1" required>
+        </div>
+
+        <div class="form-group">
+            <label>Chronic Disease</label>
+            <input type="number" name="CHRONIC_DISEASE" min="0" max="1" required>
+        </div>
+
+        <div class="form-group">
+            <label>Fatigue</label>
+            <input type="number" name="FATIGUE" min="0" max="1" required>
+        </div>
+
+        <div class="form-group">
+            <label>Allergy</label>
+            <input type="number" name="ALLERGY" min="0" max="1" required>
+        </div>
+
+        <div class="form-group">
+            <label>Wheezing</label>
+            <input type="number" name="WHEEZING" min="0" max="1" required>
+        </div>
+
+        <div class="form-group">
+            <label>Alcohol Consuming</label>
+            <input type="number" name="ALCOHOL_CONSUMING" min="0" max="1" required>
+        </div>
+
+        <div class="form-group">
+            <label>Coughing</label>
+            <input type="number" name="COUGHING" min="0" max="1" required>
+        </div>
+
+        <div class="form-group">
+            <label>Shortness of Breath</label>
+            <input type="number" name="SHORTNESS_OF_BREATH" min="0" max="1" required>
+        </div>
+
+        <div class="form-group">
+            <label>Swallowing Difficulty</label>
+            <input type="number" name="SWALLOWING_DIFFICULTY" min="0" max="1" required>
+        </div>
+
+        <div class="form-group">
+            <label>Chest Pain</label>
+            <input type="number" name="CHEST_PAIN" min="0" max="1" required>
+        </div>
+
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction_text %}
+        <div class="result {{ 'yes' if 'YES' in prediction_text else 'no' }}">
+            {{ prediction_text }}
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
